@@ -1,0 +1,82 @@
+<!-- res/drawable/ic_launcher_baby_name.xml -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="124dp"
+    android:height="124dp"
+    android:viewportWidth="144"
+    android:viewportHeight="144">
+
+    <!-- 背景圆角方形（类似系统图标背景） -->
+    <path
+        android:pathData="M24,0 L120,0 A24,24 0 0,1 144,24 L144,120 A24,24 0 0,1 120,144 L24,144 A24,24 0 0,1 0,120 L0,24 A24,24 0 0,1 24,0 z"
+        android:fillColor="#FF6B8A" /> <!-- 温柔粉红色背景 -->
+
+    <!-- 书的底部（打开的书本） -->
+    <path
+        android:pathData="M28,88 L72,104 L116,88 L116,124 L72,140 L28,124 Z"
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#FFD1DC"
+        android:strokeWidth="2" />
+
+    <!-- 书的左侧页面 -->
+    <path
+        android:pathData="M28,88 L72,104 L72,140 L28,124 Z"
+        android:fillColor="#FFF5F7" />
+
+    <!-- 书的右侧页面 -->
+    <path
+        android:pathData="M116,88 L72,104 L72,140 L116,124 Z"
+        android:fillColor="#FFE9EE" />
+
+    <!-- 书脊线 -->
+    <path
+        android:pathData="M72,104 L72,140"
+        android:strokeColor="#FFB3C6"
+        android:strokeWidth="3" />
+
+    <!-- 左页上的文字线条（代表名字文字） -->
+    <path
+        android:pathData="M38,100 L62,100"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M38,108 L58,108"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M38,116 L54,116"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+
+    <!-- 右页上的文字线条 -->
+    <path
+        android:pathData="M82,100 L106,100"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M82,108 L102,108"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M82,116 L98,116"
+        android:strokeColor="#FF6B8A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round" />
+
+    <!-- 星星（代表希望和命名） -->
+    <path
+        android:pathData="M72,30 L78,48 L96,48 L82,60 L88,78 L72,66 L56,78 L62,60 L48,48 L66,48 Z"
+        android:fillColor="#FFD700"
+        android:strokeColor="#FFC107"
+        android:strokeWidth="2" />
+
+    <!-- 星星中间的小字“名”的简化图案（用一个爱心代替，寓意“名字里有爱”） -->
+    <path
+        android:pathData="M72,52 C72,52 66,46 62,50 C58,54 62,60 72,66 C82,60 86,54 82,50 C78,46 72,52 72,52 Z"
+        android:fillColor="#FF6B8A" />
+
+</vector>
