@@ -576,4 +576,103 @@ object NameDatabase {
     val strokeMap: Map<Int, List<HanziInfo>> by lazy {
         hanziList.groupBy { it.strokes }
     }
+
+    val curatedNameList = listOf(
+        // 男宝宝经典好名 (gender = 1)
+        CuratedName("景", 12, "jǐng", "行", 6, "xíng", 1),
+        CuratedName("承", 8, "chéng", "宇", 6, "yǔ", 1),
+        CuratedName("浩", 10, "hào", "然", 12, "rán", 1),
+        CuratedName("泽", 8, "zé", "宇", 6, "yǔ", 1),
+        CuratedName("锦", 13, "jǐn", "程", 12, "chéng", 1),
+        CuratedName("翊", 11, "yì", "鸣", 14, "míng", 1),
+        CuratedName("睿", 14, "ruì", "哲", 10, "zhé", 1),
+        CuratedName("雅", 12, "yǎ", "淳", 11, "chún", 1),
+        CuratedName("敏", 11, "mǐn", "行", 6, "xíng", 1),
+        CuratedName("润", 10, "rùn", "泽", 8, "zé", 1),
+        CuratedName("宸", 10, "chén", "浩", 10, "hào", 1),
+        CuratedName("子", 3, "zǐ", "轩", 7, "xuān", 1),
+        CuratedName("云", 4, "yún", "舟", 6, "zhōu", 1),
+        CuratedName("亦", 6, "yì", "安", 6, "ān", 0), // 通用
+        CuratedName("思", 9, "sī", "源", 13, "yuán", 0), // 通用
+        CuratedName("沐", 7, "mù", "阳", 6, "yáng", 1),
+        CuratedName("沛", 7, "pèi", "然", 12, "rán", 1),
+        CuratedName("怀", 7, "huái", "德", 15, "dé", 1),
+        CuratedName("致", 10, "zhì", "远", 7, "yuǎn", 1),
+        CuratedName("逸", 11, "yì", "飞", 3, "fēi", 1),
+        CuratedName("越", 12, "yuè", "泽", 8, "zé", 1),
+        CuratedName("博", 12, "bó", "文", 4, "wén", 1),
+        CuratedName("嘉", 14, "jiā", "言", 7, "yán", 0),
+        CuratedName("崇", 11, "chóng", "德", 15, "dé", 1),
+        CuratedName("皓", 12, "hào", "轩", 7, "xuān", 1),
+        CuratedName("博", 12, "bó", "雅", 12, "yǎ", 1),
+        CuratedName("明", 8, "míng", "哲", 10, "zhé", 1),
+        CuratedName("星", 9, "xīng", "野", 11, "yě", 1),
+        CuratedName("楚", 13, "chǔ", "天", 4, "tiān", 1),
+        CuratedName("羽", 6, "yǔ", "飞", 3, "fēi", 1),
+        CuratedName("哲", 10, "zhé", "瀚", 19, "hàn", 1),
+        CuratedName("清", 11, "qīng", "和", 8, "hé", 0),
+
+        // 女宝宝经典好名 (gender = 2)
+        CuratedName("语", 9, "yǔ", "汐", 6, "xī", 2),
+        CuratedName("诗", 8, "shī", "涵", 11, "hán", 2),
+        CuratedName("欣", 8, "xīn", "怡", 8, "yí", 2),
+        CuratedName("楚", 13, "chǔ", "嫣", 14, "yān", 2),
+        CuratedName("芷", 7, "zhǐ", "晴", 12, "qíng", 2),
+        CuratedName("宛", 8, "wǎn", "凝", 16, "níng", 2),
+        CuratedName("梦", 11, "mèng", "琪", 12, "qí", 2),
+        CuratedName("雅", 12, "yǎ", "南", 9, "nán", 2),
+        CuratedName("乐", 5, "yuè", "怡", 8, "yí", 2),
+        CuratedName("悦", 10, "yuè", "心", 4, "xīn", 2),
+        CuratedName("晴", 12, "qíng", "雪", 11, "xuě", 2),
+        CuratedName("灵", 7, "líng", "韵", 13, "yùn", 2),
+        CuratedName("溪", 13, "xī", "月", 4, "yuè", 2),
+        CuratedName("清", 11, "qīng", "菡", 11, "hàn", 2),
+        CuratedName("雨", 8, "yǔ", "桐", 10, "tóng", 2),
+        CuratedName("采", 8, "cǎi", "薇", 16, "wēi", 2),
+        CuratedName("静", 14, "jìng", "姝", 9, "shū", 2),
+        CuratedName("婉", 11, "wǎn", "清", 11, "qīng", 2),
+        CuratedName("映", 9, "yìng", "雪", 11, "xuě", 2),
+        CuratedName("知", 8, "zhī", "许", 6, "xǔ", 0),
+        CuratedName("昭", 9, "zhāo", "雪", 11, "xuě", 2),
+        CuratedName("依", 8, "yī", "诺", 10, "nuò", 2),
+        CuratedName("云", 4, "yún", "舒", 12, "shū", 0),
+        CuratedName("望", 11, "wàng", "舒", 12, "shū", 0),
+        CuratedName("瑾", 15, "jǐn", "琳", 12, "lín", 2),
+        CuratedName("宁", 5, "níng", "曦", 20, "xī", 2),
+        CuratedName("星", 9, "xīng", "遥", 13, "yáo", 0),
+        CuratedName("千", 3, "qiān", "寻", 6, "xún", 0),
+        CuratedName("栖", 10, "qī", "梧", 11, "wú", 2),
+        CuratedName("紫", 12, "zǐ", "涵", 11, "hán", 2),
+
+        // 经典诗词固定搭配
+        CuratedName("朝", 12, "zhāo", "宗", 8, "zōng", 1),
+        CuratedName("沧", 7, "cāng", "海", 10, "hǎi", 1),
+        CuratedName("瞻", 18, "zhān", "淇", 11, "qí", 1),
+        CuratedName("德", 15, "dé", "音", 9, "yīn", 0),
+        CuratedName("嘉", 14, "jiā", "卉", 5, "huì", 2),
+        CuratedName("穆", 16, "mù", "清", 11, "qīng", 0),
+        CuratedName("永", 5, "yǒng", "思", 9, "sī", 1),
+        CuratedName("舒", 12, "shū", "窈", 10, "yǎo", 2),
+        CuratedName("听", 7, "tīng", "澜", 15, "lán", 2),
+        CuratedName("怀", 7, "huái", "沙", 7, "shā", 1),
+        CuratedName("怀", 7, "huái", "瑾", 15, "jǐn", 0),
+        CuratedName("梦", 11, "mèng", "竹", 6, "zhú", 2),
+        CuratedName("和", 8, "hé", "畅", 8, "chàng", 0),
+        CuratedName("修", 10, "xiū", "远", 7, "yuǎn", 1),
+        CuratedName("高", 10, "gāo", "华", 6, "huá", 1),
+        CuratedName("景", 12, "jǐng", "湛", 12, "zhàn", 1),
+        CuratedName("徽", 17, "huī", "音", 9, "yīn", 2),
+        CuratedName("静", 14, "jìng", "好", 6, "hǎo", 2),
+        CuratedName("文", 4, "wén", "澜", 15, "lán", 0)
+    )
 }
+
+data class CuratedName(
+    val char1: String,
+    val strokes1: Int,
+    val pinyin1: String,
+    val char2: String,
+    val strokes2: Int,
+    val pinyin2: String,
+    val gender: Int = 0 // 0: Universal, 1: Boy, 2: Girl
+)

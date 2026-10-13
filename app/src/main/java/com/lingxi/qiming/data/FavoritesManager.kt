@@ -46,6 +46,48 @@ data class SavedName(
             return "$surname($sStrokes) - $char1($strokes1) - $char2($strokes2) 画"
         }
 
+    val score: Int
+        get() {
+            val sStrokes = surnameStrokesMap[surname] ?: 7
+            val totalStrokes = sStrokes + strokes1 + strokes2
+            val luckyNumbers = setOf(11, 13, 15, 16, 18, 21, 23, 24, 25, 29, 31, 32, 33, 35, 37, 39, 41, 45, 47, 48, 52, 57, 61, 63, 65, 67, 68, 81)
+            var base = 82
+            if (totalStrokes in luckyNumbers) {
+                base += 6
+            }
+            if (kotlin.math.abs(strokes1 - strokes2) <= 4) {
+                base += 4
+            }
+            val hashOffset = kotlin.math.abs(fullName.hashCode()) % 8
+            return (base + hashOffset).coerceIn(82, 99)
+        }
+
+    val surnameWuxing: String
+        get() {
+            val sStrokes = surnameStrokesMap[surname] ?: 7
+            return getWuxingForChar(surname, sStrokes)
+        }
+
+    val char1Wuxing: String
+        get() = getWuxingForChar(char1, strokes1)
+
+    val char2Wuxing: String
+        get() = getWuxingForChar(char2, strokes2)
+
+    val wuxingCombo: String
+        get() = "$surnameWuxing$char1Wuxing$char2Wuxing"
+
+    val wuxingComment: String
+        get() {
+            val isGen1 = isWuxingGenerating(surnameWuxing, char1Wuxing)
+            val isGen2 = isWuxingGenerating(char1Wuxing, char2Wuxing)
+            return when {
+                isGen1 && isGen2 -> "三才相生 大吉"
+                isGen1 || isGen2 -> "相生补运 吉"
+                else -> "五行平稳"
+            }
+        }
+
     fun serialize(): String {
         return "$surname|$char1|$strokes1|$pinyin1|$char2|$strokes2|$pinyin2|$gender"
     }
@@ -222,4 +264,76 @@ class FavoritesManager(context: Context) {
             item?.fullName == name.fullName
         }
     }
+}
+
+class HistoryManager(context: Context) {
+    private val prefs: SharedPreferences = context.getSharedPreferences("naming_app_history_prefs", Context.MODE_PRIVATE)
+
+    companion object {
+        private const val KEY_LAST_SURNAME = "last_surname"
+        private const val KEY_LAST_GENDER = "last_gender"
+        private const val KEY_LAST_CHAR1_STROKES = "last_char1_strokes"
+        private const val KEY_LAST_CHAR2_STROKES = "last_char2_strokes"
+        private const val KEY_LAST_POSITION = "last_position"
+        private const val KEY_SEEN_HISTORY = "seen_history"
+    }
+
+    fun saveState(
+        surname: String,
+        gender: Int,
+        char1Strokes: String,
+        char2Strokes: String,
+        position: Int,
+        seenHistory: Set<String>
+    ) {
+        prefs.edit()
+            .putString(KEY_LAST_SURNAME, surname)
+            .putInt(KEY_LAST_GENDER, gender)
+            .putString(KEY_LAST_CHAR1_STROKES, char1Strokes)
+            .putString(KEY_LAST_CHAR2_STROKES, char2Strokes)
+            .putInt(KEY_LAST_POSITION, position)
+            .putStringSet(KEY_SEEN_HISTORY, seenHistory)
+            .apply()
+    }
+
+    fun getLastSurname(): String = prefs.getString(KEY_LAST_SURNAME, "张") ?: "张"
+    fun getLastGender(): Int = prefs.getInt(KEY_LAST_GENDER, 0)
+    fun getLastChar1Strokes(): String = prefs.getString(KEY_LAST_CHAR1_STROKES, "不限") ?: "不限"
+    fun getLastChar2Strokes(): String = prefs.getString(KEY_LAST_CHAR2_STROKES, "不限") ?: "不限"
+    fun getLastPosition(): Int = prefs.getInt(KEY_LAST_POSITION, 0)
+    fun getSeenHistory(): Set<String> = prefs.getStringSet(KEY_SEEN_HISTORY, emptySet()) ?: emptySet()
+
+    fun clearHistory() {
+        prefs.edit().remove(KEY_SEEN_HISTORY).remove(KEY_LAST_POSITION).apply()
+    }
+}
+
+fun getWuxingForChar(char: String, strokes: Int): String {
+    val jinChars = setOf("鑫", "晨", "瑞", "铭", "铠", "睿", "铮", "锐", "姝", "锦", "镇", "然", "剑", "初", "朝", "宣", "畅", "成", "修", "崇", "齐", "如", "字", "存")
+    val muChars = setOf("林", "梓", "霖", "楚", "桐", "梦", "雅", "萱", "薇", "棋", "景", "艺", "芬", "芝", "柏", "栖", "竹", "果", "乔", "卿", "冠", "柔")
+    val shuiChars = setOf("泽", "涵", "浩", "润", "沛", "溪", "汐", "冰", "渊", "清", "淘", "游", "汝", "沐", "海", "涛", "波", "泉", "源", "洋", "潇", "淼", "帆")
+    val huoChars = setOf("阳", "晴", "灿", "曦", "炫", "哲", "熠", "烨", "念", "朗", "易", "卓", "智", "炎", "煜", "灵", "婷", "瑶", "宁", "显", "德", "日")
+    val tuChars = setOf("宇", "安", "怡", "培", "坤", "禹", "轩", "辰", "墨", "玮", "远", "悠", "伟", "圣", "坦", "岩", "羽", "容", "佑", "勋", "佳")
+
+    if (jinChars.contains(char)) return "金"
+    if (muChars.contains(char)) return "木"
+    if (shuiChars.contains(char)) return "水"
+    if (huoChars.contains(char)) return "火"
+    if (tuChars.contains(char)) return "土"
+
+    return when (strokes % 10) {
+        1, 2 -> "木"
+        3, 4 -> "火"
+        5, 6 -> "土"
+        7, 8 -> "金"
+        else -> "水"
+    }
+}
+
+fun isWuxingGenerating(w1: String, w2: String): Boolean {
+    return (w1 == "木" && w2 == "火") ||
+           (w1 == "火" && w2 == "土") ||
+           (w1 == "土" && w2 == "金") ||
+           (w1 == "金" && w2 == "水") ||
+           (w1 == "水" && w2 == "木")
 }
